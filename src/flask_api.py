@@ -3,16 +3,17 @@ from datetime import datetime
 import uuid
 import redis
 import os
-from dotenv import load_dotenv
+# import agent.ticket_agent as ticket_agent
 
-# load environment variables from .env file
-#load_dotenv()
+# ticket_agent.setup_agent()
+# ticket_agent.check_setup()
 
 # Access environment variables
 redis_host = os.getenv("REDIS_HOST")
 redis_port = os.getenv("REDIS_PORT")
 redis_user = os.getenv("REDIS_USER")
 redis_pass = os.getenv("REDIS_PASS")
+openai_key = os.getenv("OPENAI_API_KEY")
 
 app = Flask(__name__)
 api_bp = Blueprint('api', __name__, url_prefix='/api/v1')
@@ -74,6 +75,9 @@ def create_ticket():
             "timestamp": datetime.now().isoformat()
         }
     )
+
+    # CALL AGENT / PROCESS TICKET
+    # final_state = process_ticket(initial_state)
     
     return jsonify({
         "ticket_id": ticket_id,
@@ -81,19 +85,19 @@ def create_ticket():
         "message": "Ticket received and being processed by AI agent"
     }), 202
     
-    # 2. flask calls agent (via method)
+    # 2. flask calls agent (via method) - TODO
     # Trigger agent processing (sync for demo simplicity)
     # In production: Use Celery or background thread
-    try:
-        #result = process_ticket(initial_state)
-        print(f"Agent processed ticket {ticket_id}")
-    except Exception as agent_error:
-        print(f"Agent processing error for {ticket_id}: {str(agent_error)}")
-        # Still return success - ticket is created, processing can be retried
+    # try:
+    #     #result = process_ticket(initial_state)
+    #     print(f"Agent processed ticket {ticket_id}")
+    # except Exception as agent_error:
+    #     print(f"Agent processing error for {ticket_id}: {str(agent_error)}")
+    #     # Still return success - ticket is created, processing can be retried
 
     # 3. agent determines action; processes ticket
     # ...
-    return "<p>POST /api/v1/tickets - CREATE TICKET</p>"
+    #return "<p>POST /api/v1/tickets - CREATE TICKET</p>"
 
 @api_bp.route("/tickets/queue", methods=['GET'])
 def get_tickets_queue():
