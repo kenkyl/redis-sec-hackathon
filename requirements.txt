@@ -1,0 +1,8 @@
+langchain-openai 
+langgraph-checkpoint 
+langgraph 
+langgraph-checkpoint-redis 
+pydantic
+flask
+redis
+python-dotenv
